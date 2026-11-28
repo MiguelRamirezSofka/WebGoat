@@ -47,6 +47,7 @@ public class JWTRefreshEndpoint implements AssignmentEndpoint {
 
   public static final String PASSWORD = "bm5nhSkxCXZkKRy4";
   private static final List<String> validRefreshTokens = new ArrayList<>();
+  private static final SecureRandom SECURE_RANDOM = new SecureRandom();
 
   /**
    * Base64-encoded HMAC key used to sign and verify the access tokens. It is read from the {@code
@@ -65,7 +66,7 @@ public class JWTRefreshEndpoint implements AssignmentEndpoint {
 
   private static String generateRandomSecret() {
     byte[] key = new byte[64];
-    new SecureRandom().nextBytes(key);
+    SECURE_RANDOM.nextBytes(key);
     return Base64.getEncoder().encodeToString(key);
   }
 
